@@ -8,7 +8,7 @@ trajectories using **MDAnalysis**. It supports both:
 -   **Homotypic systems** (same molecule interacting with itself)
 -   **Heterotypic systems** (two different molecular groups)
 
-The script uses a **PLUMED-style rational switching function** to
+The script uses a **switching function** to
 compute smooth, distance-dependent contact values rather than binary
 contacts.
 
@@ -35,7 +35,7 @@ An interchain contact measures interaction between atoms belonging to
 
 Instead of a hard cutoff, we use a smooth switching function:
 
-$s(r) = \frac{1 - (r/r0)^6} {1 - (r/r0)^12}$
+$s(r) = \frac{1 - (r/r0)^6} {1 - (r/r0)^{12}}$
 
 This allows: - Continuous contact values - Better physical
 interpretation - Compatibility with coarse-grained models
@@ -72,7 +72,9 @@ Basic: resid M:N, protein, index M:N, resname ALA SER, etc.
 ## Atom Name Control
 
 --group1-atom-names BB SC1 SC2\
---group1-atom-names all
+--group1-atom-names all\
+- if `group1` and `group2` are the same, this code will calculate **homotypic interchain contacts**
+-  if `group1` and `group2` are different, this code will calculate **heterotypic interchain contacts**
 
 ------------------------------------------------------------------------
 
