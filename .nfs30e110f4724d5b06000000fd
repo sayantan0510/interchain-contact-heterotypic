@@ -1,1 +1,0 @@
-python interchain_contacts_heterotypic_v3.py --stride 10 -f system.xtc -s system.tpr --group1-atom-names all --group2-atom-names all --chain-by auto --out-prefix hetero --r0-nm 0.6 --verbose --group1 protein --group2 protein --norm none
